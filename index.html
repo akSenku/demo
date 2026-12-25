@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="TRIO men's fashion. Discover modern essentials, elevated streetwear and everyday style." />
+  <meta name="keywords" content="TRIO, men's fashion, menswear, streetwear, clothing" />
+  <meta property="og:title" content="TRIO — Men's Fashion" />
+  <meta property="og:description" content="A new uniform for the modern man." />
+  <meta property="og:type" content="website" />
+  <title>TRIO — Men's Fashion</title>
+  <link rel="icon" href="assets/trio-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="TRIO home"><img src="assets/trio-logo.webp" alt="TRIO logo"><span>TRIO</span></a>
+    <nav class="desktop-nav"><a href="#collection">COLLECTION</a><a href="#story">OUR WORLD</a><a href="#contact">CONTACT</a></nav>
+    <div class="header-actions"><button class="text-btn" id="admin-open">ADMIN</button><button class="cart-button" id="cart-open">BAG <span id="cart-count">0</span></button><button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> THE NEW MENSWEAR CODE</p>
+        <h1>OWN<br><em>YOUR</em><br>SPACE<span class="period">.</span></h1>
+        <p class="hero-description">A sharper point of view.<br>Everyday pieces. Unmistakable presence.</p>
+        <a class="primary-btn" href="#collection">EXPLORE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-stage">
+        <div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
+        <div id="three-stage" aria-label="Animated three dimensional TRIO object"></div>
+        <div class="stage-label stage-top">TRIO / 001</div><div class="stage-label stage-bottom">FORM FOLLOWS ATTITUDE</div>
+        <div class="stage-index">01<span>—</span>03</div>
+      </div>
+      <div class="hero-foot"><span>EST. FOR THE EVERYDAY</span><span>SCROLL TO DISCOVER ↓</span><span>INDEPENDENT MENSWEAR</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Brand statement"><div>LESS NOISE <b>✳</b> MORE PRESENCE <b>✳</b> BUILT FOR YOUR EVERYDAY <b>✳</b> LESS NOISE <b>✳</b> MORE PRESENCE <b>✳</b></div></section>
+
+    <section class="collection section-pad" id="collection">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE DROP</p><h2>THE<br><em>COLLECTION</em></h2></div><p class="section-note">Considered essentials.<br>Made to move with you.</p></div>
+      <div class="filter-row"><div class="filters" id="filters"><button class="filter active" data-filter="All">ALL</button><button class="filter" data-filter="T-Shirts">T-SHIRTS</button><button class="filter" data-filter="Shirts">SHIRTS</button><button class="filter" data-filter="Bottomwear">BOTTOMWEAR</button><button class="filter" data-filter="Outerwear">OUTERWEAR</button></div><span class="product-total" id="product-total">06 PIECES</span></div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="manifesto" id="story">
+      <div class="manifesto-orbit"><div class="orbit-circle"></div><div class="orbit-word">T</div><span>TRIO / FORM 001</span></div>
+      <div class="manifesto-copy"><p class="eyebrow">02 / OUR WORLD</p><h2>NOT HERE<br>TO <em>BLEND IN.</em></h2><p>TRIO is built around a simple idea: what you wear should feel like you. Clean lines, confident silhouettes and pieces that work beyond a single moment.</p><a href="#collection" class="line-link">FIND YOUR FIT <span>↗</span></a></div>
+    </section>
+
+    <section class="closing section-pad" id="contact"><p class="eyebrow">03 / STAY IN THE LOOP</p><h2>MAKE ROOM<br>FOR <em>WHAT'S NEXT.</em></h2><a class="primary-btn" href="#" id="contact-whatsapp">TALK TO TRIO <span>↗</span></a></section>
+  </main>
+
+  <footer><a class="footer-brand" href="#home">TRIO<span>®</span></a><span>MEN'S FASHION / BUILT FOR EVERYDAY</span><span>© <span id="year"></span> TRIO. ALL RIGHTS RESERVED.</span></footer>
+
+  <div class="overlay" id="cart-overlay"><aside class="drawer"><div class="drawer-head"><h3>YOUR BAG <span id="drawer-count">(0)</span></h3><button class="close-btn" data-close="cart-overlay">✕</button></div><div id="cart-items" class="cart-items"></div><div class="cart-bottom"><div class="subtotal"><span>SUBTOTAL</span><strong id="cart-total">₹0</strong></div><p>Shipping and final details can be confirmed on WhatsApp.</p><button class="primary-btn full" id="checkout">ORDER ON WHATSAPP ↗</button></div></aside></div>
+
+  <div class="overlay" id="admin-overlay"><aside class="drawer admin-drawer"><div class="drawer-head"><h3>STORE CONTROL</h3><button class="close-btn" data-close="admin-overlay">✕</button></div><div id="admin-login"><p class="admin-intro">Manage the products shown on this device.</p><label>DEMO ADMIN PIN<input type="password" id="admin-pin" placeholder="Enter PIN"></label><button class="primary-btn full" id="admin-login-btn">UNLOCK DASHBOARD</button><p class="small-muted">Demo PIN: <b>1234</b>. This is a browser-only demo, not secure production authentication.</p></div><div id="admin-panel" hidden><div class="admin-summary"><span>PRODUCTS</span><b id="admin-product-count">0</b></div><div class="admin-add"><h4>ADD / UPDATE PRODUCT</h4><input id="p-name" placeholder="Product name"><div class="two-inputs"><input id="p-price" type="number" placeholder="Price (₹)"><select id="p-category"><option>T-Shirts</option><option>Shirts</option><option>Bottomwear</option><option>Outerwear</option></select></div><input id="p-image" placeholder="Image URL (https://...)"><textarea id="p-description" placeholder="Short description"></textarea><button class="primary-btn full" id="save-product">SAVE PRODUCT</button></div><div class="admin-list" id="admin-list"></div><button class="line-link logout" id="admin-logout">LOG OUT</button></div></aside></div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
