@@ -31,21 +31,4 @@ $("#save-product").addEventListener("click",()=>{const name=$("#p-name").value.t
 $("#menu-toggle").addEventListener("click",()=>{document.querySelector(".desktop-nav").classList.toggle("mobile-open");const nav=document.querySelector(".desktop-nav");Object.assign(nav.style,{display:nav.classList.contains("mobile-open")?"flex":"",position:"absolute",top:"70px",left:"0",right:"0",padding:"24px",background:"#101010",flexDirection:"column",gap:"22px"})});
 $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();
 
-// Lightweight Three.js hero object: abstract rotating sculptural garment form.
-import * as THREE from "three";
-const mount=$("#three-stage");
-try{const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,mount.clientWidth/mount.clientHeight,.1,100);camera.position.set(0,0,8);const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(mount.clientWidth,mount.clientHeight);renderer.setClearColor(0x000000,0);mount.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0xffffff,1.5));const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(4,5,6);scene.add(key);const rim=new THREE.PointLight(0xd7ff45,28,18);rim.position.set(-4,-2,3);scene.add(rim);
-const group=new THREE.Group();scene.add(group);
-const material=new THREE.MeshStandardMaterial({color:0x252525,metalness:.72,roughness:.24});
-const bright=new THREE.MeshStandardMaterial({color:0xd7ff45,metalness:.65,roughness:.2});
-const torso=new THREE.Mesh(new THREE.CylinderGeometry(.78,.96,2.1,6,1,false),material);torso.scale.set(1,.95,.5);group.add(torso);
-const shoulder=new THREE.Mesh(new THREE.TorusGeometry(.9,.12,12,6),bright);shoulder.rotation.x=Math.PI/2;shoulder.position.y=.8;shoulder.scale.set(1,.55,1);group.add(shoulder);
-const neck=new THREE.Mesh(new THREE.CylinderGeometry(.23,.3,.42,8),bright);neck.position.y=1.25;group.add(neck);
-for(let i=0;i<2;i++){const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.2,.34,1.55,6),material);sleeve.position.set(i===0?-1.02:1.02,.18,0);sleeve.rotation.z=i===0?-.22:.22;group.add(sleeve)}
-const wire=new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,.012,180,8,2,5),new THREE.MeshBasicMaterial({color:0x777777,wireframe:false}));wire.scale.set(1,1.1,.45);group.add(wire);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.008,6,120),bright);ring.rotation.x=1.1;ring.rotation.y=.3;group.add(ring);
-let mx=0,my=0;window.addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5)*.35;my=(e.clientY/innerHeight-.5)*.2});
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();group.rotation.y=t*.22+mx;group.rotation.x=Math.sin(t*.35)*.08+my;group.position.y=Math.sin(t*.7)*.08;ring.rotation.z=t*.18;renderer.render(scene,camera)}animate();
-new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}).observe(mount);
-}catch(e){mount.innerHTML='<div class="fallback-3d">TRIO<br><span>FORM / 001</span></div>';}
+// The hero now uses a real apparel photograph instead of an abstract 3D sculpture.

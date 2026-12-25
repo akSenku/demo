@@ -1,6 +1,6 @@
 # TRIO — Men's Fashion Website
 
-A responsive, single-page fashion storefront with a Three.js animated hero, product catalogue, local demo admin panel, cart and WhatsApp order handoff.
+A responsive, single-page fashion storefront with a real menswear photo hero with subtle float animation, product catalogue, local demo admin panel, cart and WhatsApp order handoff.
 
 ## Run locally
 This uses ES modules, so do not open `index.html` directly as a file. Start a local server:
@@ -31,4 +31,4 @@ Open `http://localhost:8000`.
 - Product updates made in the admin panel are stored only in that browser/device; they do not update the GitHub website for other visitors.
 - WhatsApp ordering opens a prefilled message. It does not process payments or confirm stock.
 - Google indexing is not instant or guaranteed. Add the deployed URL to Google Search Console and submit the sitemap after publishing. A custom domain and verified business details help establish the brand.
-- Three.js and Google Fonts are loaded from external CDNs, so the animated hero/fonts need an internet connection.
+- The hero shirt photograph and Google Fonts are loaded from external services, so they need an internet connection. The shirt image is a visual placeholder; replace it with the client’s own product photograph for the final store.
