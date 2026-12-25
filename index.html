@@ -20,7 +20,7 @@
   <div class="noise"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="TRIO home"><img src="assets/trio-logo.webp" alt="TRIO logo"><span>TRIO</span></a>
-    <nav class="desktop-nav"><a href="#collection">COLLECTION</a><a href="#story">OUR WORLD</a><a href="#contact">CONTACT</a></nav>
+    <nav class="desktop-nav"><a href="#story">OUR WORLD</a><a href="#contact">CONTACT</a></nav>
     <div class="header-actions"><button class="text-btn" id="admin-open">ADMIN</button><button class="cart-button" id="cart-open">BAG <span id="cart-count">0</span></button><button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button></div>
   </header>
 
@@ -31,11 +31,11 @@
         <p class="eyebrow"><span class="dot"></span> THE NEW MENSWEAR CODE</p>
         <h1>OWN<br><em>YOUR</em><br>SPACE<span class="period">.</span></h1>
         <p class="hero-description">A sharper point of view.<br>Everyday pieces. Unmistakable presence.</p>
-        <a class="primary-btn" href="#collection">EXPLORE COLLECTION <span>↗</span></a>
+        <a class="primary-btn" href="#contact">CONTACT TRIO <span>↗</span></a>
       </div>
       <div class="hero-stage">
         <div class="shirt-glow"></div>
-        <img class="hero-shirt-image" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=90" alt="Men's premium everyday T-shirt" />
+        <canvas class="hero-3d-canvas" id="shirt-3d" aria-label="Interactive rotating 3D TRIO T-shirt"></canvas>
         <div class="stage-label stage-top">TRIO / 001</div><div class="stage-label stage-bottom">THE EVERYDAY TEE</div>
         <div class="stage-index">01<span>—</span>03</div>
       </div>
@@ -43,15 +43,9 @@
     </section>
 
 
-    <section class="collection section-pad" id="collection">
-      <div class="section-heading"><div><p class="eyebrow">01 / THE DROP</p><h2>THE<br><em>COLLECTION</em></h2></div><p class="section-note">Considered essentials.<br>Made to move with you.</p></div>
-      <div class="filter-row"><div class="filters" id="filters"><button class="filter active" data-filter="All">ALL</button><button class="filter" data-filter="T-Shirts">T-SHIRTS</button><button class="filter" data-filter="Shirts">SHIRTS</button><button class="filter" data-filter="Bottomwear">BOTTOMWEAR</button><button class="filter" data-filter="Outerwear">OUTERWEAR</button></div><span class="product-total" id="product-total">06 PIECES</span></div>
-      <div class="product-grid" id="product-grid"></div>
-    </section>
-
-    <section class="manifesto" id="story">
+        <section class="manifesto" id="story">
       <div class="manifesto-orbit"><div class="orbit-circle"></div><div class="orbit-word">T</div><span>TRIO / FORM 001</span></div>
-      <div class="manifesto-copy"><p class="eyebrow">02 / OUR WORLD</p><h2>NOT HERE<br>TO <em>BLEND IN.</em></h2><p>TRIO is built around a simple idea: what you wear should feel like you. Clean lines, confident silhouettes and pieces that work beyond a single moment.</p><a href="#collection" class="line-link">FIND YOUR FIT <span>↗</span></a></div>
+      <div class="manifesto-copy"><p class="eyebrow">02 / OUR WORLD</p><h2>NOT HERE<br>TO <em>BLEND IN.</em></h2><p>TRIO is built around a simple idea: what you wear should feel like you. Clean lines, confident silhouettes and pieces that work beyond a single moment.</p><a href="#contact" class="line-link">CONTACT TRIO <span>↗</span></a></div>
     </section>
 
     <section class="closing section-pad" id="contact"><p class="eyebrow">03 / STAY IN THE LOOP</p><h2>MAKE ROOM<br>FOR <em>WHAT'S NEXT.</em></h2><a class="primary-btn" href="#" id="contact-whatsapp">TALK TO TRIO <span>↗</span></a></section>
@@ -63,6 +57,9 @@
 
   <div class="overlay" id="admin-overlay"><aside class="drawer admin-drawer"><div class="drawer-head"><h3>STORE CONTROL</h3><button class="close-btn" data-close="admin-overlay">✕</button></div><div id="admin-login"><p class="admin-intro">Manage the products shown on this device.</p><label>DEMO ADMIN PIN<input type="password" id="admin-pin" placeholder="Enter PIN"></label><button class="primary-btn full" id="admin-login-btn">UNLOCK DASHBOARD</button><p class="small-muted">Demo PIN: <b>1234</b>. This is a browser-only demo, not secure production authentication.</p></div><div id="admin-panel" hidden><div class="admin-summary"><span>PRODUCTS</span><b id="admin-product-count">0</b></div><div class="admin-add"><h4>ADD / UPDATE PRODUCT</h4><input id="p-name" placeholder="Product name"><div class="two-inputs"><input id="p-price" type="number" placeholder="Price (₹)"><select id="p-category"><option>T-Shirts</option><option>Shirts</option><option>Bottomwear</option><option>Outerwear</option></select></div><input id="p-image" placeholder="Image URL (https://...)"><textarea id="p-description" placeholder="Short description"></textarea><button class="primary-btn full" id="save-product">SAVE PRODUCT</button></div><div class="admin-list" id="admin-list"></div><button class="line-link logout" id="admin-logout">LOG OUT</button></div></aside></div>
   <div class="toast" id="toast"></div>
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
